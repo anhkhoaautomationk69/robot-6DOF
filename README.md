@@ -138,9 +138,9 @@ The rotation matrix $R_{06} = [r_{ij}]$ is expressed with two Euler-angle conven
 **ZYZ convention.** $R = R_z(\varphi)\,R_y(\theta)\,R_z(\psi)$. For $\sin\theta > 0$,
 
 $$
-\theta = \operatorname{atan2}\!\left(\sqrt{r_{13}^2 + r_{23}^2},\ r_{33}\right), \qquad
-\varphi = \operatorname{atan2}(r_{23},\ r_{13}), \qquad
-\psi = \operatorname{atan2}(r_{32},\ -r_{31}).
+\theta = \mathrm{atan2}\!\left(\sqrt{r_{13}^2 + r_{23}^2},\ r_{33}\right), \qquad
+\varphi = \mathrm{atan2}(r_{23},\ r_{13}), \qquad
+\psi = \mathrm{atan2}(r_{32},\ -r_{31}).
 $$
 
 The angles $(\varphi, \theta)$ give the direction of the gripper axis, and $\psi$ is the rotation about it. The representation is singular for $\theta = 0$ or $\pi$, where only $\varphi \pm \psi$ is defined.
@@ -148,9 +148,9 @@ The angles $(\varphi, \theta)$ give the direction of the gripper axis, and $\psi
 **ZYX (yaw–pitch–roll) convention.** $R = R_z(\alpha)\,R_y(\beta)\,R_x(\gamma)$, equivalent to roll $\gamma$ about $x_0$, then pitch $\beta$ about $y_0$, then yaw $\alpha$ about $z_0$ (fixed axes). For $\cos\beta > 0$,
 
 $$
-\beta = \operatorname{atan2}\!\left(-r_{31},\ \sqrt{r_{11}^2 + r_{21}^2}\right), \qquad
-\alpha = \operatorname{atan2}(r_{21},\ r_{11}), \qquad
-\gamma = \operatorname{atan2}(r_{32},\ r_{33}).
+\beta = \mathrm{atan2}\!\left(-r_{31},\ \sqrt{r_{11}^2 + r_{21}^2}\right), \qquad
+\alpha = \mathrm{atan2}(r_{21},\ r_{11}), \qquad
+\gamma = \mathrm{atan2}(r_{32},\ r_{33}).
 $$
 
 This representation is singular for $\beta = \pm\pi/2$.
@@ -187,25 +187,25 @@ Inverse kinematics is solved geometrically, and each candidate solution is then 
 
 $$
 A = s_A\sqrt{W_x^2 + W_y^2 - d_3^2}, \qquad
-\theta_1 = \operatorname{atan2}(W_y, W_x) + \operatorname{atan2}(d_3, A),
+\theta_1 = \mathrm{atan2}(W_y, W_x) + \mathrm{atan2}(d_3, A),
 $$
 
 $$
-r = A - a_1,\quad h = W_z - d_1,\quad R_4 = \sqrt{a_3^2 + d_4^2},\quad \gamma = \operatorname{atan2}(d_4, a_3),
+r = A - a_1,\quad h = W_z - d_1,\quad R_4 = \sqrt{a_3^2 + d_4^2},\quad \gamma = \mathrm{atan2}(d_4, a_3),
 $$
 
 $$
 \cos\delta = \frac{r^2 + h^2 - a_2^2 - R_4^2}{2a_2R_4},\quad \delta = s_E\arccos(\cdot),\quad
-\theta_2 = \operatorname{atan2}(h, r) - \operatorname{atan2}(R_4\sin\delta,\ a_2 + R_4\cos\delta),\quad
+\theta_2 = \mathrm{atan2}(h, r) - \mathrm{atan2}(R_4\sin\delta,\ a_2 + R_4\cos\delta),\quad
 \theta_3 = \delta - \gamma .
 $$
 
 **Wrist sub-problem.** With frame 3 known, the DH structure gives $a = \sin\theta_5\,x_4 + \cos\theta_5\,z_3$. Therefore
 
 $$
-\theta_5 = s_W\operatorname{atan2}\!\left(\lVert a - (a\cdot z_3)z_3\rVert,\ a\cdot z_3\right), \qquad
+\theta_5 = s_W\mathrm{atan2}\!\left(\lVert a - (a\cdot z_3)z_3\rVert,\ a\cdot z_3\right), \qquad
 x_4 = s_W\,\frac{a - (a\cdot z_3)z_3}{\lVert a - (a\cdot z_3)z_3\rVert}, \qquad
-\theta_4 = \operatorname{atan2}(x_4\cdot y_3,\ x_4\cdot x_3).
+\theta_4 = \mathrm{atan2}(x_4\cdot y_3,\ x_4\cdot x_3).
 $$
 
 The joint variables follow as $q_i = \theta_i - \theta_{0i}$.
@@ -223,7 +223,7 @@ Joint velocities are computed by closed-loop inverse kinematics (CLIK) with damp
 $$
 J_t = \begin{bmatrix} J_v \\ L\,b_1^{T}J_\omega \\ L\,b_2^{T}J_\omega \end{bmatrix}, \qquad
 e = \begin{bmatrix} p_d - p \\ L\,b_1^{T}e_\omega \\ L\,b_2^{T}e_\omega \end{bmatrix}, \qquad
-e_\omega = \frac{a \times a_d}{\lVert a \times a_d\rVert}\operatorname{atan2}\!\left(\lVert a \times a_d\rVert,\ a\cdot a_d\right).
+e_\omega = \frac{a \times a_d}{\lVert a \times a_d\rVert}\mathrm{atan2}\!\left(\lVert a \times a_d\rVert,\ a\cdot a_d\right).
 $$
 
 The joint velocity is
